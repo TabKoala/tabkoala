@@ -1,0 +1,10 @@
+version: "2"
+linters:
+  enable:
+    - gocyclo
+    - nolintlint
+    - revive
+  settings:
+    nolintlint:
+      require-explanation: true
+      require-specific: true

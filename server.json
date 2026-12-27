@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tabkoala/tabkoala-mcp",
+  "title": "TabKoala",
+  "description": "Early preview: a browser for AI agents. Not released yet; needs a Chromium-based browser you have.",
+  "version": "0.1.0",
+  "websiteUrl": "https://tabkoala.com",
+  "repository": { "url": "https://github.com/TabKoala/tabkoala", "source": "github" },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "tabkoala-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "TABKOALA_BROWSER_PATH",
+          "description": "Path to the executable of a Chromium-based browser, such as Google Chrome",
+          "isRequired": true,
+          "format": "filepath"
+        }
+      ]
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "tabkoala-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "TABKOALA_BROWSER_PATH",
+          "description": "Path to the executable of a Chromium-based browser, such as Google Chrome",
+          "isRequired": true,
+          "format": "filepath"
+        }
+      ]
+    }
+  ]
+}

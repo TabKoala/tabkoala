@@ -1,0 +1,11 @@
+{
+  "name": "tabkoala",
+  "displayName": "TabKoala",
+  "version": "0.1.0",
+  "description": "Open and use web pages in a real browser: an MCP server, and a skill that says when and how to use it (early preview)",
+  "author": { "name": "TabKoala", "email": "hello@tabkoala.com", "url": "https://tabkoala.com" },
+  "homepage": "https://tabkoala.com",
+  "repository": "https://github.com/TabKoala/tabkoala",
+  "license": "MIT",
+  "keywords": ["browser", "ai-agents", "mcp"]
+}

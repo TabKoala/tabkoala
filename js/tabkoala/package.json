@@ -1,0 +1,17 @@
+{
+  "name": "tabkoala",
+  "version": "0.1.0",
+  "description": "TabKoala, the browser for AI agents (early preview)",
+  "type": "module",
+  "exports": { "types": "./index.d.ts", "default": "./index.js" },
+  "bin": { "tabkoala": "cli.js" },
+  "files": ["cli.js", "cloud.js", "errors.js", "index.js", "install.js", "index.d.ts"],
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright-core": "~1.66.0" },
+  "keywords": ["browser", "ai-agents", "automation"],
+  "homepage": "https://tabkoala.com",
+  "repository": { "type": "git", "url": "git+https://github.com/TabKoala/tabkoala.git", "directory": "js/tabkoala" },
+  "bugs": { "email": "support@tabkoala.com" },
+  "author": "TabKoala <hello@tabkoala.com>",
+  "license": "MIT"
+}

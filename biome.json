@@ -1,0 +1,12 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+  "files": { "includes": ["**", "!examples/rust/target"] },
+  "linter": { "rules": { "complexity": { "noExcessiveCognitiveComplexity": "error" }, "suspicious": { "noConsole": "error" } } },
+  "overrides": [
+    {
+      "includes": ["js/*/cli.js", "test/**", "scripts/**", "examples/**"],
+      "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+    }
+  ],
+  "formatter": { "useEditorconfig": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 130, "expand": "never" }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "tabkoala-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for TabKoala, the browser for AI agents (early preview)",
+  "mcpName": "com.tabkoala/tabkoala-mcp",
+  "type": "module",
+  "bin": { "tabkoala-mcp": "cli.js" },
+  "files": ["cli.js"],
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright-core": "~1.66.0", "tabkoala": "0.1.0" },
+  "keywords": ["mcp", "browser", "ai-agents"],
+  "homepage": "https://tabkoala.com",
+  "repository": { "type": "git", "url": "git+https://github.com/TabKoala/tabkoala.git", "directory": "js/tabkoala-mcp" },
+  "bugs": { "email": "support@tabkoala.com" },
+  "author": "TabKoala <hello@tabkoala.com>",
+  "license": "MIT"
+}

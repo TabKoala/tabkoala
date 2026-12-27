@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tabkoala"
+version = "0.1.0"
+description = "TabKoala, the browser for AI agents (early preview)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["playwright>=1.66"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "TabKoala", email = "hello@tabkoala.com" }]
+keywords = ["browser","ai-agents","automation"]
+
+[project.scripts]
+tabkoala = "tabkoala.cli:main"
+
+[project.urls]
+Homepage = "https://tabkoala.com"
+Repository = "https://github.com/TabKoala/tabkoala"

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tabkoala": {
+      "command": "npx",
+      "args": ["-y", "tabkoala-mcp"],
+      "env": { "TABKOALA_BROWSER_PATH": "${TABKOALA_BROWSER_PATH:-}" }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# The same in every language
+
+A change of behavior is made in every language and in both command line tools: `check.sh` compares the help text of `tabkoala`, `tabkoala serve` and `tabkoala-mcp`.
+
+- `launch()` takes the options of Playwright's `chromium.launch()`, with Playwright's names and defaults for that language, and returns its `Browser`. Closing the browser leaves no process behind.
+- New pages and contexts have no fixed viewport, unless the caller sets the viewport, the no-viewport option, the screen, the device scale factor or the mobile option. Then the caller's options are used unchanged.
+- The browser path is the executable path option, then `TABKOALA_BROWSER_PATH`, then the installed browser in `~/.tabkoala/browsers`. Without any of these, `launch()` downloads the browser from the list at `https://tabkoala.com/browser.json` (`TABKOALA_DOWNLOAD_URL` changes the address). Before the release there is no list, and `launch()` fails with: `The TabKoala browser is not released yet. To test with another Chromium-based browser, set TABKOALA_BROWSER_PATH to its executable.`
+- The cloud is not open yet. `cloud: true` works only together with `proxy`. Any other option, a missing proxy and a missing API key fail before anything is sent. The key is `TABKOALA_API_KEY`, then the file `~/.tabkoala/key`. Closing the browser ends the session and waits until the server knows it. When that fails, one line goes to stderr: `Could not end the cloud session. It ends when its connection closes.` Every error of the server has its own text, the same in every language (`test/cloud-errors.json`). Error messages never contain the key, the proxy password or the address of the session.
+- What TabKoala itself raises is one type with a code: `TabKoalaError` in JavaScript and Python, `TabKoalaException` in C# and Java, `*tabkoala.Error` in Go. The codes are those of `test/cloud-errors.json`, and `connect_failed`, `damaged_download`, `download_failed`, `invalid_browser_list`, `no_api_key`, `no_cdp_endpoint`, `not_released`, `port_unavailable`, `unexpected_reply`, `unreachable`, `unsupported_option` and `unsupported_system`. A code never changes. `no_cdp_endpoint` and `port_unavailable` come only from `serve()`.
+- The persistent context takes Playwright's arguments, has the same viewport rule and does not work with the cloud.
+- The home directory is `HOME`, or `USERPROFILE` on Windows.
+- `tabkoala serve` listens on 127.0.0.1 only. `--port` is 9222 by default and 0 picks a free port. The browser is headless unless `--headed` is given. A port in use fails with: `Port 9222 is not available.`
+- `serve` and `login` exit with 1 when they fail. Wrong arguments exit with 2.

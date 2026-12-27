@@ -1,0 +1,12 @@
+{
+  "name": "tabkoala",
+  "description": "TabKoala, the browser for AI agents",
+  "owner": { "name": "TabKoala", "email": "hello@tabkoala.com" },
+  "plugins": [
+    {
+      "name": "tabkoala",
+      "source": "./plugin",
+      "description": "Open and use web pages in a real browser: an MCP server, and a skill that says when and how to use it (early preview)"
+    }
+  ]
+}

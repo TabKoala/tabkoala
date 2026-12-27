@@ -1,0 +1,19 @@
+# The same width as the other languages.
+line-length = 130
+target-version = "py310"
+
+[format]
+skip-magic-trailing-comma = true
+
+[lint]
+# On top of Ruff's defaults: swallowed errors, unused arguments, commented-out code, print, ignores
+# without a rule, public functions without a docstring, and functions that do too much.
+extend-select = ["BLE", "S110", "ARG", "ERA", "T20", "PGH", "D1", "C90", "PLR0911", "PLR0912", "PLR0915"]
+
+[lint.per-file-ignores]
+# Command line tools print what they have to say, and these also report progress and errors to stderr.
+"python/*/src/**/cli.py" = ["T201"]
+"python/tabkoala-mcp/src/**" = ["T201"]
+"python/tabkoala/src/tabkoala/_install.py" = ["T201"]
+# Checks, scripts and examples report by printing, and have no users of their functions.
+"{test,scripts,examples}/**" = ["T201", "D1"]

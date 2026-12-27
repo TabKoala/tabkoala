@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tabkoala-mcp"
+version = "0.1.0"
+description = "MCP server for TabKoala, the browser for AI agents (early preview)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["playwright>=1.66,<1.67", "tabkoala==0.1.0"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "TabKoala", email = "hello@tabkoala.com" }]
+keywords = ["mcp","browser","ai-agents"]
+
+[project.scripts]
+tabkoala-mcp = "tabkoala_mcp:main"
+
+[project.urls]
+Homepage = "https://tabkoala.com"
+Repository = "https://github.com/TabKoala/tabkoala"

@@ -1,0 +1,100 @@
+# Runs check.sh, and the examples on Linux. Publishes nothing and uses no secrets.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Linux also with the lowest supported version of each language.
+        lowest: [false, true]
+        exclude:
+          - os: windows-latest
+            lowest: true
+          - os: macos-latest
+            lowest: true
+    name: ${{ matrix.os }}${{ matrix.lowest && ', lowest versions' || '' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      GOTOOLCHAIN: local
+      CSHARP_RUNS: 10 # Its start can hang on a busy Mac.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          case "$RUNNER_OS" in
+            Windows) browser='C:\Program Files\Google\Chrome\Application\chrome.exe' ;;
+            macOS) browser='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' ;;
+            *) browser=/usr/bin/google-chrome ;;
+          esac
+          echo "TABKOALA_BROWSER_PATH=$browser" >>"$GITHUB_ENV"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.lowest && '20' || '24' }}
+          package-manager-cache: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.lowest && '1.22' || 'stable' }}
+          cache: false
+      # The last version is the default one. It builds, and Java 8 runs the result.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: corretto
+          java-version: |
+            8
+            21
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+      - if: matrix.lowest
+        run: |
+          echo "TEST_JAVA=$JAVA_HOME_8_X64/bin/java" >>"$GITHUB_ENV"
+          echo "UV_PYTHON=3.10" >>"$GITHUB_ENV"
+          echo '{ "sdk": { "version": "8.0.100", "rollForward": "latestFeature" } }' >global.json
+      - run: pipx install uv
+      - run: ./check.sh
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: corretto
+          java-version: 21
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+      - run: pipx run prek==0.6.2 run --all-files --show-diff-on-failure
+
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TABKOALA_BROWSER_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: pipx install uv
+      - run: examples/check.sh ruby php rust
+      - run: examples/check.sh claude-agent-sdk vercel-ai-sdk langchain stagehand browser-use

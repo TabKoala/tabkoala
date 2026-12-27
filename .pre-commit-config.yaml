@@ -1,0 +1,119 @@
+# Run with prek 0.6.2: prek run --all-files. Install the hooks with: prek install
+minimum_pre_commit_version: "3.2.0"
+# The Maven wrapper and lock files come from their tools.
+exclude: ^(java/mvnw(\.cmd)?|go/go\.sum)$
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-json
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+      - id: detect-private-key
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.53.0
+    hooks:
+      - id: typos
+        args: []
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/biomejs/pre-commit
+    rev: v2.6.12
+    hooks:
+      - id: biome-check
+        args: [--error-on-warnings]
+        # Not Markdown: its changes there break the front matter of a skill.
+        types_or: [javascript, jsx, ts, tsx, json]
+        additional_dependencies: ["@biomejs/biome@2.6.12"]
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+        types_or: [python, pyi]
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.15.0-1
+    hooks:
+      - id: shfmt
+        args: [-w, -i, "2"]
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      - id: zizmor
+  - repo: local
+    hooks:
+      - id: tsc
+        name: tsc, also for JavaScript
+        language: node
+        additional_dependencies: [typescript@7.1.2, "@types/node@26.6.12", playwright-core@1.66.0]
+        entry: node scripts/typecheck.mjs
+        pass_filenames: false
+        files: \.(mjs|js|ts)$|^tsconfig\.json$
+      - id: ty
+        name: ty
+        language: python
+        additional_dependencies: [ty==1.5.0, playwright==1.66.0]
+        # ty stops at a search path that does not exist.
+        entry: sh -c 'ty check --error-on-warning --exclude examples $(for d in python/*/src; do [ -d "$d" ] && printf -- "--extra-search-path %s " "$d"; done)'
+        pass_filenames: false
+        types: [python]
+      - id: golangci-lint
+        name: golangci-lint, with gofmt
+        language: golang
+        additional_dependencies: [github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0]
+        entry: sh -c 'cd go && golangci-lint fmt --diff && golangci-lint run'
+        pass_filenames: false
+        files: ^go/
+      - id: deadcode
+        name: deadcode
+        language: golang
+        additional_dependencies: [golang.org/x/tools/cmd/deadcode@v0.54.0]
+        # It exits with 0 also when it finds something.
+        entry: sh -c 'cd go && found=$(deadcode -test ./...) && test -z "$found" || { echo "$found"; exit 1; }'
+        pass_filenames: false
+        files: ^go/
+      - id: govulncheck
+        name: govulncheck
+        language: golang
+        additional_dependencies: [golang.org/x/vuln/cmd/govulncheck@v1.11.0]
+        entry: govulncheck -C go ./...
+        pass_filenames: false
+        files: ^go/
+      - id: spotless
+        name: spotless, google-java-format (needs JDK 21 or later)
+        language: system
+        entry: sh -c 'cd java && ./mvnw -q -B spotless:apply spotless:check'
+        pass_filenames: false
+        files: ^(java|test)/.*\.java$
+      - id: dotnet-format
+        name: dotnet format
+        language: system
+        entry: dotnet format csharp/TabKoala.csproj --verify-no-changes
+        pass_filenames: false
+        files: ^csharp/
+      - id: rustfmt
+        name: rustfmt
+        language: system
+        entry: cargo fmt --manifest-path examples/rust/Cargo.toml --check
+        pass_filenames: false
+        files: \.rs$
+      - id: clippy
+        name: clippy
+        language: system
+        entry: cargo clippy --manifest-path examples/rust/Cargo.toml -- -D warnings
+        pass_filenames: false
+        files: ^examples/rust/

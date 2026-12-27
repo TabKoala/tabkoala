@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tgz
+__pycache__/
+.venv/
+bin/
+obj/
+target/
+examples/rust/Cargo.lock

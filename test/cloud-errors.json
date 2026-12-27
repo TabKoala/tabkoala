@@ -1,0 +1,29 @@
+[
+  {
+    "code": "invalid_key",
+    "status": 401,
+    "text": "The API key is not valid. Run \"tabkoala login\" again, or check TABKOALA_API_KEY."
+  },
+  { "code": "account_blocked", "status": 403, "text": "This account is blocked. Write to support@tabkoala.com." },
+  { "code": "cloud_not_enabled", "status": 403, "text": "This account does not have access to the cloud yet." },
+  { "code": "proxy_required", "status": 400, "text": "The cloud needs your own proxy. Set the proxy option." },
+  {
+    "code": "invalid_proxy",
+    "status": 400,
+    "text": "The proxy address is not valid. Use http, https, socks5 or socks5h, with a host and a port."
+  },
+  { "code": "proxy_failed", "status": 422, "text": "The proxy does not work. Check its address, user name and password." },
+  {
+    "code": "concurrency_limit",
+    "status": 429,
+    "text": "This account cannot run more cloud browsers at the same time. Close one first."
+  },
+  { "code": "too_many_requests", "status": 429, "text": "This account started too many cloud browsers. Try again later." },
+  {
+    "code": "monthly_limit",
+    "status": 429,
+    "text": "This account has used its cloud time for this month. It resets on the 1st (UTC)."
+  },
+  { "code": "cloud_busy", "status": 503, "text": "All cloud browsers are in use. Try again in a few minutes." },
+  { "code": "cloud_disabled", "status": 503, "text": "The cloud is not open at the moment." }
+]
